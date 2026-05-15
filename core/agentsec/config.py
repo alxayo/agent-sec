@@ -237,7 +237,7 @@ class AgentSecConfig:
     # These fields allow customising the Copilot SDK session via the
     # YAML config file or CLI flags, giving users control over model
     # selection and streaming behaviour without editing code.
-    model: str = field(default="gpt-5")
+    model: Optional[str] = field(default="claude-haiku-4.5")
 
     # ── Per-phase model overrides ────────────────────────────────────
     # When set, these override `model` for a specific scan phase.
@@ -352,7 +352,7 @@ class AgentSecConfig:
         )
 
         # Parse optional session-level settings
-        model = raw_config.get("model", "gpt-5")
+        model = raw_config.get("model", "claude-haiku-4.5")
         model_source = (
             f"{SOURCE_CONFIG_FILE}: {config_label}"
             if "model" in raw_config
