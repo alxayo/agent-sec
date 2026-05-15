@@ -47,7 +47,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
-from copilot import PermissionRequestResult
+from copilot.session import PermissionRequestResult
 
 from agentsec.progress import get_global_tracker
 from agentsec.session_logger import SessionLogger

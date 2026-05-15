@@ -27,7 +27,8 @@ import os
 import time
 from typing import Optional
 
-from copilot import CopilotClient, PermissionRequestResult
+from copilot import CopilotClient
+from copilot.session import PermissionRequestResult, PermissionHandler
 from dotenv import load_dotenv
 
 from agentsec.config import AgentSecConfig

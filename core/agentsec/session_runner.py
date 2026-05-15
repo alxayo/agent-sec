@@ -37,7 +37,7 @@ import logging
 import time
 from typing import Callable, Optional, Union
 
-from copilot.session import SessionEventType
+from copilot.generated.session_events import SessionEventType
 
 from agentsec.progress import get_global_tracker
 from agentsec.session_logger import SessionLogger
