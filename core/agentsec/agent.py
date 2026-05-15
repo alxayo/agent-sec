@@ -56,7 +56,7 @@ logger = logging.getLogger(__name__)
 
 def _auto_approve_permissions(request, context):
     """Auto-approve all tool permission requests from the Copilot SDK."""
-    return PermissionRequestResult(kind="approved")
+    return PermissionRequestResult(kind="approve-once")
 
 # ── Activity-based wait constants ────────────────────────────────────
 #
@@ -285,6 +285,7 @@ class SecurityScannerAgent:
                     skill_directories=(
                         skill_dirs if skill_dirs else None
                     ),
+                    working_directory=os.path.abspath(folder_path),
                 )
                 logger.debug(f"Created scan session: {sid}")
                 return sess

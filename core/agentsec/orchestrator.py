@@ -81,7 +81,7 @@ logger = logging.getLogger(__name__)
 
 def _auto_approve_permissions(request, context):
     """Auto-approve all tool permission requests from the Copilot SDK."""
-    return PermissionRequestResult(kind="approved")
+    return PermissionRequestResult(kind="approve-once")
 
 
 # ── Constants ────────────────────────────────────────────────────────
@@ -1004,6 +1004,7 @@ class ParallelScanOrchestrator:
                         "content": system_message,
                     },
                     skill_directories=skill_dirs,
+                    working_directory=os.path.abspath(folder_path),
                 )
                 logger.debug(f"[{label}] Created session: {sid} (model={scanner_model})")
                 return sess
@@ -1153,6 +1154,7 @@ class ParallelScanOrchestrator:
                         "content": LLM_ANALYSIS_SYSTEM_MESSAGE,
                     },
                     skill_directories=skill_dirs,
+                    working_directory=os.path.abspath(scan_plan.folder_path),
                 )
                 logger.debug(f"[{label}] Created session: {sid} (model={analysis_model})")
                 return sess
@@ -1269,6 +1271,7 @@ class ParallelScanOrchestrator:
                 skill_directories=(
                     synth_skill_dirs if synth_skill_dirs else None
                 ),
+                working_directory=os.path.abspath(folder_path),
             )
 
             # Build the synthesis prompt
