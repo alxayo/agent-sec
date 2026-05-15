@@ -35,7 +35,7 @@ export function getExtensionConfig(): ExtensionConfig {
   const cfg = vscode.workspace.getConfiguration("agentsec");
   return {
     pythonPath: cfg.get<string>("pythonPath", "python3"),
-    model: cfg.get<string>("model", "gpt-5"),
+    model: cfg.get<string>("model", "claude-haiku-4.5"),
     modelScanners: cfg.get<string>("modelScanners", ""),
     modelAnalysis: cfg.get<string>("modelAnalysis", ""),
     modelSynthesis: cfg.get<string>("modelSynthesis", ""),

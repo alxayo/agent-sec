@@ -2,7 +2,7 @@
   "name": "agentsec",
   "displayName": "AgentSec Security Scanner",
   "description": "AI-powered security scanning agent that orchestrates multiple security tools in parallel and performs LLM-based semantic code review.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "agentsec",
   "license": "MIT",
   "repository": {
@@ -168,7 +168,7 @@
         },
         "agentsec.model": {
           "type": "string",
-          "default": "gpt-5",
+          "default": "claude-haiku-4.5",
           "description": "Global LLM model for all scan phases. Per-phase overrides (modelScanners, modelAnalysis, modelSynthesis) take priority when set."
         },
         "agentsec.modelScanners": {
