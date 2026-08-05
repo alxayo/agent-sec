@@ -47,7 +47,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
-from copilot.session import PermissionRequestResult
+from copilot.session import PermissionDecisionApproveOnce
 
 from agentsec.progress import get_global_tracker
 from agentsec.session_logger import SessionLogger
@@ -81,7 +81,7 @@ logger = logging.getLogger(__name__)
 
 def _auto_approve_permissions(request, context):
     """Auto-approve all tool permission requests from the Copilot SDK."""
-    return PermissionRequestResult(kind="approve-once")
+    return PermissionDecisionApproveOnce()
 
 
 # ── Constants ────────────────────────────────────────────────────────
