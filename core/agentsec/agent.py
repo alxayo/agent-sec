@@ -28,7 +28,7 @@ import time
 from typing import Optional
 
 from copilot import CopilotClient
-from copilot.session import PermissionRequestResult, PermissionHandler
+from copilot.session import PermissionHandler, PermissionDecisionApproveOnce
 from dotenv import load_dotenv
 
 from agentsec.config import AgentSecConfig
@@ -56,7 +56,7 @@ logger = logging.getLogger(__name__)
 
 def _auto_approve_permissions(request, context):
     """Auto-approve all tool permission requests from the Copilot SDK."""
-    return PermissionRequestResult(kind="approve-once")
+    return PermissionDecisionApproveOnce()
 
 # ── Activity-based wait constants ────────────────────────────────────
 #
